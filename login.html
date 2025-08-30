@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>Bootstrap demo</title>
+    <style>
+
+
+        * {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-family: 'Noto Sans TC', sans-serif;
+        }
+
+        html, body {
+            height:100%;
+        }
+
+        body {
+           
+            display:flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login {
+            width: 600px;
+            height: 500px;
+            /*background-color: rgba(0,0,0,0.6);*/
+            border:2px solid #282828;
+            border-radius:5px;
+            /*box-shadow: 0px 0px 25px #000;*/
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /*backdrop-filter:blur(5px);*/
+        }
+
+        form {
+            width: 400px;
+            color:#000;
+        }
+
+        .form h2 {
+            font-size: 24px;
+            font-weight: 300;
+            margin-bottom: 10px ;
+        }
+
+        .form .group {
+            
+        }
+
+        .form label {
+            font-weight: 300;
+            margin-bottom: 15px;
+            line-height: 3;
+        }
+
+        .form input {
+            width: 100%;
+            line-height: 2.8;
+            border-radius: 6px;
+            border:1px solid #ccc;
+        }
+
+        .form .btn-group {
+           font-size: 0;
+           margin-top: 30px;
+        }
+
+        
+        .form .btn-group .btn {
+            font-size: 18px;
+            width:190px;
+            padding:5px 0;
+            border-radius: 6px;
+            border:none;
+            line-height: 1.7;
+            background-color: #6ab4fe;;
+        }
+
+        /*
+        .form .btn-group .btn + .btn {
+            margin-left: 20px;
+        }*/
+
+        .group a {
+            cursor: pointer;
+            color:#000;
+            text-decoration: none;
+        }
+
+        .form  .btn-group a.btn{
+          display: block;
+            font-size: 18px;
+            width:100%;
+            padding:5px 0;
+            border-radius: 6px;
+            border:none;
+            line-height: 1.7;
+            background-color: #6ab4fe;
+            text-align: center;
+            text-decoration: none;
+            letter-spacing: 3px;
+            color:#000;
+            margin:15px 0;
+        }
+
+        .form  .btn-group a.google {
+            background:lightcoral;
+        }
+
+    </style>
+  </head>
+  <body>
+    <div class="login">
+      <div class="form">
+        <form action="">
+          <h2>會員登入</h2>
+          <div class="group">
+            <label for="user_id">帳號</label>
+            <input type="text" name="" id="user_id">
+          </div>
+          <div class="group">
+            <label for="user_password">密碼</label>
+            <input type="password" name="" id="user_password">
+            <a href="#">忘記密碼？</a>
+          </div>
+          <div class="btn-group">
+            <a href="004-01.html" class="btn">登入</a>
+            <!--<button class="btn">登入</button>-->
+            <a href="004-01.html" class="btn google"><i class="fab fa-google fa-fw"></i> login with google</a>
+            <a href="004-01.html" class="btn facebook"> <i class="fab fa-facebook-f fa-fw"></i> login with facebook</a>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+
+    
+   
+  </body>
+</html>

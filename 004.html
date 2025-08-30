@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <title>Bootstrap demo</title>
+
+    <style>
+        * {
+          padding: 0;
+          margin: 0;
+          list-style: none;
+        }
+        .outer {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0;
+        }
+        .header {
+          width: 100%;
+          height:65px;
+          border-bottom: 1px solid #ccc;
+          display: flex;
+        }
+
+        .header-left {
+          
+        }
+
+        .toggle { 
+          width:80px; 
+          margin-right: 10px;
+        }
+        
+        .menu-bar {
+          display: block;
+          position: absolute;
+          top:0;
+          left:0;
+          width:40px;
+          height: 40px;
+          cursor: pointer;
+          margin:10px 30px;
+        }
+
+        .menu-bar::after {   
+            content: '';
+            position: absolute;
+            height: 2px;
+            left: 2px;
+            left: 2px;
+            width: 36px;
+            background: #000;;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            box-shadow: 0 8px 0 #000, 0 -8px 0 #000;
+        }
+
+        .logo {
+          margin-top:5px ;
+          display: inline-block;
+        }
+
+        .logo img {
+          width:100%;
+        }
+        #user {
+          position: absolute;
+          font-size: 24px;
+          cursor: pointer;
+          right:0;
+          top:0;
+          width:48px;
+          height: 48px;
+          padding:7px 20px 0;
+        }
+        .container {
+          width:100%;
+        }
+        #sidebar {
+          height: 80%;
+          width: 0;
+          position: fixed;
+          z-index: 1;
+          top: 65px;
+          left: 0;
+          background-color: #f0f0f0;
+          overflow-x: hidden;
+          transition: 0.5s;
+          padding-top: 40px;
+          box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+
+        #main {
+          transition: margin-left .9s;
+          /*transition: margin-left .5s;*/
+          padding:20px;
+
+        }
+
+        .menu {
+          margin-left:30px;
+          list-style: none;
+        }
+
+        .menu li {
+          
+        }
+        .menu li a { 
+          display:block;
+          font-size: 20px;
+          height:34px;
+          line-height: 1.7em;
+          text-decoration: none;
+        }
+
+
+
+
+
+
+
+    </style>
+  </head>
+  <body>
+    
+        <header class="header">
+            <div class="toggle">
+              <span class="menu-bar"></span>
+            </div>
+            <div class="logo">
+              <img src="img/logo.png" alt="">
+            </div>
+            <div id="user">
+              <img src="img/user.png" alt="">
+            </div>
+        </header>
+        <div class="container">
+          <div id="sidebar">
+            <ul class="menu">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Services</a></li>
+              <li><a href="#">Clients</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+          <main id="main">
+            <div class="text">
+                <p>this is blank</p>
+            </div>
+            
+          </main>
+        </div>
+    
+    <script>
+      $(function() {
+        var isOpen = false; 
+        var $btn = $('.menu-bar');
+        var $sidebar = $("#sidebar");
+        var $main = $('#main');
+        $btn.click(function() {
+            if (isOpen) {  // 去關閉
+                isOpen = false
+                $sidebar.css('width','0')
+                $main.css('marginLeft','0')          
+            } else {
+                isOpen = true;
+                $sidebar.css('width','250px')
+                $main.css('marginLeft','250px')          
+            }
+        })
+        //isOpen != isOpen;
+  
+      })  
+    </script>
+    
+
+    
+   
+  </body>
+</html>

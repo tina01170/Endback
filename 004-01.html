@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <title>Bootstrap demo</title>
+
+    <style>
+        * {
+          padding: 0;
+          margin: 0;
+          list-style: none;
+        }
+        .outer {
+          max-width: 1400px;
+          margin: 0 auto;
+          padding: 0;
+        }
+        .header {
+          width: 100%;
+          height:65px;
+          border-bottom: 1px solid #ccc;
+          display: flex;
+        }
+
+        .header-left {
+          
+        }
+
+        .toggle { 
+          width:80px; 
+          margin-right: 10px;
+        }
+        
+        .menu-bar {
+          display: block;
+          position: absolute;
+          top:0;
+          left:0;
+          width:40px;
+          height: 40px;
+          cursor: pointer;
+          margin:10px 30px;
+        }
+
+        .menu-bar::after {   
+            content: '';
+            position: absolute;
+            height: 2px;
+            left: 2px;
+            left: 2px;
+            width: 36px;
+            background: #000;;
+            top: 0;
+            bottom: 0;
+            margin: auto;
+            box-shadow: 0 8px 0 #000, 0 -8px 0 #000;
+        }
+
+        .logo {
+          margin-top:5px ;
+          display: inline-block;
+        }
+
+        .logo img {
+          width:100%;
+        }
+        #user {
+          position: absolute;
+          font-size: 24px;
+          cursor: pointer;
+          right:0;
+          top:0;
+          width:48px;
+          height: 48px;
+          padding:7px 20px 0;
+        }
+
+
+        #user .box {
+          position: absolute;
+          right:30px;
+          top:68px;
+          width:120px;
+          background-color: #000;
+          padding:10px;
+          display: none;
+        }
+
+        #user .box li a {
+          display: block;
+          color:#fff;
+          font-size: 18px;
+          text-decoration: none;
+          text-transform: capitalize;
+          height: 34px;
+          line-height: 1.5em;
+        }
+        /*
+        #user:hover .box  {
+          display: block;
+        }*/
+
+        .container {
+          width:100%;
+        }
+        #sidebar {
+          height: 100%;
+          width: 0;
+          position: fixed;
+          z-index: 1;
+          top: 65px;
+          left: 0;
+          background-color: #f0f0f0;
+          overflow-x: hidden;
+          transition: 0.5s;
+          padding-top: 40px;
+          box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;
+        }
+
+        #main {
+          transition: all .9s;
+          /*transition: margin-left .5s;*/
+          padding:20px;
+        }
+
+        #main .text {
+          width: 100%;
+          text-align: center;
+        }
+
+        #main .text img {
+          width:400px;
+        }
+
+        .menu {
+          margin-left:30px;
+          list-style: none;
+        }
+
+        .menu li a { 
+          display:block;
+          font-size: 20px;
+          height:38px;
+          line-height: 1.7em;
+          text-decoration: none;
+          color: #000;
+        }
+
+        .menu li a .fas {
+          font-size: 18px;
+          margin-right: 25px;
+          color: blue;
+        }
+        .menu li a .fa-image {
+          margin-right:22px;
+          color: blue;
+        }
+
+        .menu li a .fa-user-edit {
+          font-size: 16px;
+          margin-right:22px;
+        }
+
+        .menu li {
+          position: relative;
+        }
+
+        .menu .sub-menu {
+          margin-left: 45px;
+          width: 200px;
+          display: none;
+        }
+
+        .menu li:hover .sub-menu {
+          /*display: block;*/
+        }
+
+
+
+
+
+
+
+    </style>
+  </head>
+  <body>
+    
+        <header class="header">
+            <div class="toggle">
+              <span class="menu-bar"></span>
+            </div>
+            <div class="logo">
+              <img src="img/logo.png" alt="">
+            </div>
+            <div id="user">
+              <img src="img/user.png" alt="">
+              <ul class="box">
+                  <li><a href="#">edit profile</a></li>
+                  <li><a href="login.html">log out</a></li>
+              </ul>
+            </div>
+        </header>
+        <div class="container">
+          <div id="sidebar">
+            <ul class="menu">
+              <li><a href="#"><i class="fas fa-users"></i>Posts</a></li>
+              <li><a href="#"><i class="fas fa-signal"></i>Statistics</a></li>
+              <li><a href="#"><i class="fas fa-sitemap"></i>Pages</a></li>
+              <li><a href="#"><i class="fas fa-comments"></i>Comments</a></li>
+              <li><a href="#"><i class="far fa-image"></i>Appearance</a>
+                  <ul class="sub-menu">
+                    <li><a href="#">themes</a></li>
+                    <li><a href="#">Customize</a></li>
+                    <li><a href="#">Widgets</a></li>
+                    <li><a href="#">Menus</a></li>
+                    <li><a href="#">Header</a></li>
+                    <li><a href="#">Background</a></li>
+                  </ul>
+              </li>
+              <li><a href="#"><i class="fas fa-wrench"></i>Setting</a></li>
+              <li><a href="#"><i class="fas fa-user-edit"></i>Users</a></li>
+            </ul>
+          </div>
+          <main id="main">
+            <div class="text">
+              <img src="img/3586033.jpg" alt="">
+              <p>圖片只有展示效果，無商業用途</p>
+            </div>
+            
+          </main>
+        </div>
+    
+    <script>
+      $(function() {
+        var isOpen = true; 
+        var $btn = $('.menu-bar');
+        var $sidebar = $("#sidebar");
+        var $main = $('#main');
+        $sidebar.css('width','200px')
+        $main.css('marginLeft','200px') 
+        
+        $btn.click(function() {
+            if (isOpen) {  // 去關閉
+              isOpen = false
+              $sidebar.css('width','0')
+              $main.css('marginLeft','0')       
+            } else {
+              isOpen = true;
+              $sidebar.css('width','200px')
+              $main.css('marginLeft','200px')    
+              
+            }
+        })
+        //isOpen != isOpen;
+
+        $(".sub-menu").parent().addClass("hasmenu");
+        $(".hasmenu").click(function(){ $(".sub-menu").slideToggle("slow"); });
+        $("#user").click(function(){ $(".box").slideToggle("slow"); });
+        
+      })  
+    </script>
+    
+
+    
+   
+  </body>
+</html>
